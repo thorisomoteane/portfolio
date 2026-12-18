@@ -3,14 +3,11 @@
 @font-face { font-family: "Geist Mono"; src: url("fonts/GeistMono-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   --color-bg: #f7f8f8;
   --color-fg: #16181a;
   --color-panel: #ffffff;
   --color-bad: #c2410c;
-}
-@media (prefers-color-scheme: dark) {
-  :root { --color-bg: #0e1011; --color-fg: #e9ecec; --color-panel: #17191b; --color-bad: #fb923c; }
 }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

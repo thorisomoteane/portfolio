@@ -165,8 +165,7 @@ page = f'''<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Thoriso Moteane — Software engineer</title>
 <meta name="description" content="{e(desc)}">
-<meta name="theme-color" content="#f7f8f8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0e1011" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f7f8f8">
 <link rel="canonical" href="{SITE_URL}/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Thoriso Moteane — Software engineer">
