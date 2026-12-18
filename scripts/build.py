@@ -34,6 +34,41 @@ FILTERS = [('', 'All'), ('Real-world sites & tools', 'Real-world'), ('Azure clou
 SKIP_TAGS = {'HTML & CSS', 'JavaScript', 'TypeScript', 'C# / .NET 8', 'Python', 'SQL'}
 
 
+# ---------- from Thoriso's CV (Dec 2026). Phone, ID and student numbers deliberately left out.
+CONTACT = {
+    'email': 'thorisomoteane@gmail.com',
+    'linkedin': 'https://www.linkedin.com/in/thoriso-moteane',
+    'learn': 'https://learn.microsoft.com/en-us/users/thorisomoteane-0745',
+    'location': 'Midrand, Gauteng',
+}
+EXPERIENCE = [
+    {'org': 'Rhiza Holdings', 'place': 'Johannesburg', 'roles': [('IT Coordinator', 'Jun 2026 – Present')],
+     'points': ['Own the group Microsoft 365 tenant end to end: Exchange Online, SharePoint, Teams, Entra ID, Intune and Defender.',
+                'Rolled out MFA across the tenant, where it had been off for almost all users, and locked down third-party and AI app access with Entra ID.',
+                'Wrote a 20-policy information security framework (access control, POPIA, BYOD, incident response) and built IT ticketing on SharePoint and Power Automate.',
+                'Report IT risk, cybersecurity and business continuity to the executive committee.']},
+    {'org': 'Jurumani Solutions', 'place': 'Midrand', 'roles': [
+        ('Officer: IT Systems Support Engineer', 'May 2025 – May 2026'),
+        ('Administrator: IT Systems Support', 'Aug 2022 – May 2025'),
+        ('IT Learnership', 'Aug 2021 – Aug 2022')],
+     'points': ['Administered Azure, Entra ID and Microsoft 365 for 600+ users.',
+                'Led the migration of every end-user device to Microsoft Intune.',
+                'Designed and installed an on-premises Nutanix cluster for GitHub Actions and UiPath workloads.',
+                'Led Level 2/3 support, automated admin work with PowerShell and mentored junior staff.']},
+]
+CERTS = [
+    ('Azure Solutions Architect Expert', 'AZ-305', 'Expert', 'Active until Oct 2027'),
+    ('Azure Administrator Associate', 'AZ-104', 'Associate', 'Active until Jul 2027'),
+    ('Azure Fundamentals', 'AZ-900', 'Fundamentals', 'Earned Feb 2023'),
+]
+EDUCATION = [
+    ('Advanced Diploma in Application Development', 'NQF 7 · with distinction', 'The IIE', '2025'),
+    ('National Certificate: Business Analysis', 'NQF 6', 'MICT SETA', '2024'),
+    ('National Certificate: Business Analysis Support Practice', 'NQF 5', 'MICT SETA', '2023'),
+    ('Diploma in IT in Software Development', '', 'The IIE', '2020'),
+]
+
+
 def month(m):  # '2025-09' -> 'Sep 2025'
     y, mo = map(int, m[:7].split('-'))
     return date(y, mo, 1).strftime('%b %Y')
@@ -54,6 +89,10 @@ ICON = {
     'code': svg('<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>'),
     'globe': svg('<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>'),
     'pin': svg('<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>'),
+    'mail': svg('<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>'),
+    'linkedin': svg('<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/>'),
+    'award': svg('<path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/>'),
+    'check': svg('<path d="M20 6 9 17l-5-5"/>'),
     'github': svg('<path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/>'),
 }
 
@@ -138,6 +177,32 @@ def activity_chart():
       <div class="bars">{"".join(cols)}</div><div class="bar-labels" aria-hidden="true">{"".join(labels)}</div></div>'''
 
 
+def experience_block():
+    out = []
+    for job in EXPERIENCE:
+        roles = ''.join(f'<li><span class="xp-role">{e(r)}</span><span class="xp-date">{e(d)}</span></li>' for r, d in job['roles'])
+        pts = ''.join(f'<li>{ICON["check"]}<span>{e(t)}</span></li>' for t in job['points'])
+        out.append(f'''<article class="xp">
+          <h3 class="xp-org">{e(job["org"])} <span>· {e(job["place"])}</span></h3>
+          <ul class="xp-roles">{roles}</ul>
+          <ul class="xp-points">{pts}</ul>
+        </article>''')
+    return '\n'.join(out)
+
+
+def certs_block():
+    items = ''.join(f'''<li class="cert"><span class="cert-icon">{ICON["award"]}</span><div><div class="cert-name">{e(n)}</div>
+        <div class="cert-meta"><span class="badge badge-secondary">{e(code)}</span><span>{e(note)}</span></div></div></li>''' for n, code, lvl, note in CERTS)
+    return f'''<ul class="certs">{items}</ul>
+      <a class="btn btn-sm btn-outline verify" href="{CONTACT["learn"]}" target="_blank" rel="noopener">Verify on Microsoft Learn{ICON["arrow"]}</a>'''
+
+
+def education_block():
+    return '<ul class="edu">' + ''.join(
+        f'''<li><div class="edu-name">{e(n)}</div><div class="edu-meta">{e(i)}{(" · " + e(lvl)) if lvl else ""} · {e(y)}</div></li>'''
+        for n, lvl, i, y in EDUCATION) + '</ul>'
+
+
 def table_rows():
     out = []
     for r in repos:
@@ -154,8 +219,9 @@ def table_rows():
     return '\n'.join(out)
 
 
-desc = (f'Software engineering student in Johannesburg. {len(repos)} projects and {total_lines:,} lines of code: '
-        f'Azure cloud systems, secure full-stack apps and {live_count} live sites on Vercel.')
+desc = (f'Azure Solutions Architect Expert and Microsoft 365 administrator in Midrand, South Africa. {len(repos)} projects and '
+        f'{total_lines:,} lines of code: Azure cloud systems, secure full-stack apps and {live_count} live sites on Vercel.')
+ROLE = 'Azure Solutions Architect Expert · Microsoft 365 administrator · .NET developer'
 filters = ''.join(f'<button class="tab ftab" type="button" data-group="{e(g)}" aria-pressed="{"true" if not g else "false"}">{e(n)}</button>' for g, n in FILTERS)
 
 page = f'''<!doctype html>
@@ -163,12 +229,12 @@ page = f'''<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Thoriso Moteane — Software engineer</title>
+<title>Thoriso Moteane — Azure, Microsoft 365 &amp; .NET</title>
 <meta name="description" content="{e(desc)}">
 <meta name="theme-color" content="#f7f8f8">
 <link rel="canonical" href="{SITE_URL}/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Thoriso Moteane — Software engineer">
+<meta property="og:title" content="Thoriso Moteane — Azure, Microsoft 365 &amp; .NET">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{SITE_URL}/">
 <meta property="og:image" content="{SITE_URL}/assets/img/og.png">
@@ -183,11 +249,12 @@ page = f'''<!doctype html>
     <div class="avatar" aria-hidden="true">TM</div>
     <div class="hero-body">
       <h1>Thoriso Moteane</h1>
-      <p class="hero-role">Software engineer building on .NET, Azure and modern web</p>
-      <div class="hero-meta"><span>{ICON["pin"]}Johannesburg, South Africa</span></div>
+      <p class="hero-role">{e(ROLE)}</p>
+      <div class="hero-meta"><span>{ICON["pin"]}{e(CONTACT["location"])}, South Africa</span><span class="avail"><i></i>Open to remote, part-time project work</span></div>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="https://github.com/thorisomoteane" target="_blank" rel="noopener">{ICON["github"]}View GitHub</a>
-        <a class="btn btn-outline" href="#sites">See live sites{ICON["arrow"]}</a>
+        <a class="btn btn-primary" href="mailto:{CONTACT["email"]}">{ICON["mail"]}Email me</a>
+        <a class="btn btn-outline" href="{CONTACT["linkedin"]}" target="_blank" rel="noopener">{ICON["linkedin"]}LinkedIn</a>
+        <a class="btn btn-outline" href="https://github.com/thorisomoteane" target="_blank" rel="noopener">{ICON["github"]}GitHub</a>
       </div>
     </div>
   </header>
@@ -202,11 +269,22 @@ page = f'''<!doctype html>
     <ul class="sites" role="list">{"".join(site_card(by[k]) for k in GALLERY if k in by)}</ul>
   </section>
 
+  <section class="sec" id="experience">
+    <div class="sec-head"><div><h2>Experience</h2><p>5+ years in IT, 4+ administering Microsoft 365 tenants.</p></div></div>
+    <div class="split">
+      <div class="card"><div class="card-content xp-list">{experience_block()}</div></div>
+      <div class="stack">
+        <div class="card"><div class="card-header"><h3 class="card-title">Microsoft certifications</h3></div><div class="card-content">{certs_block()}</div></div>
+        <div class="card"><div class="card-header"><h3 class="card-title">Education</h3></div><div class="card-content">{education_block()}</div></div>
+      </div>
+    </div>
+  </section>
+
   <section class="bento" id="overview" aria-label="Overview">
     <article class="card readme" id="about">
       <p class="readme-path mono">thorisomoteane / <b>README.md</b></p>
-      <p>Hi, I'm Thoriso: a software engineering student in Johannesburg who builds event-driven Azure systems, secure full-stack apps and live sites for real organisations, like the <a href="https://jhcs-website.vercel.app" target="_blank" rel="noopener">JHCS website</a> for a local NPO. <span class="num">{live_count}</span> of my sites are live on Vercel right now.</p>
-      <p>Most of my code is C# and .NET on Azure, with a growing React and TypeScript side. Everything on this page is measured from <a href="https://github.com/thorisomoteane" target="_blank" rel="noopener">my GitHub repos</a>.</p>
+      <p>Hi, I'm Thoriso. By day I'm IT Coordinator at Rhiza Holdings, running a Microsoft 365 tenant end to end. I'm a certified Azure Solutions Architect Expert with 5+ years in IT, and I hold an Advanced Diploma in Application Development, with distinction.</p>
+      <p>I also build event-driven Azure systems, secure full-stack apps and live sites for real organisations, like the <a href="https://jhcs-website.vercel.app" target="_blank" rel="noopener">JHCS website</a> for a local NPO. <span class="num">{live_count}</span> of my sites are live on Vercel. The numbers below are measured from <a href="https://github.com/thorisomoteane" target="_blank" rel="noopener">my GitHub repos</a>.</p>
     </article>
     <div class="card tile"><p class="stat-value num">{len(repos)}</p><p class="stat-label">projects on GitHub</p></div>
     <div class="card tile"><p class="stat-value num">{total_lines:,}</p><p class="stat-label">lines of code written by me</p></div>
@@ -252,6 +330,17 @@ page = f'''<!doctype html>
         <li>Live addresses and deploy counts come from my Vercel account.</li>
       </ul>
     </details>
+  </section>
+
+  <section class="card contact" id="contact">
+    <div>
+      <h2>Let's work together</h2>
+      <p>I'm open to remote, part-time and project work in Microsoft 365 implementation and administration, Azure and .NET development. Available weekday evenings and weekends.</p>
+    </div>
+    <div class="contact-actions">
+      <a class="btn btn-primary" href="mailto:{CONTACT["email"]}">{ICON["mail"]}{e(CONTACT["email"])}</a>
+      <a class="btn btn-outline" href="{CONTACT["linkedin"]}" target="_blank" rel="noopener">{ICON["linkedin"]}LinkedIn</a>
+    </div>
   </section>
 
   <footer class="foot">
