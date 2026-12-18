@@ -1,0 +1,140 @@
+{
+ "rows": [
+  {
+   "skill": "HTML & CSS",
+   "area": "Languages",
+   "projects": 16,
+   "used_in": "ABC Retail order processing, ABC Retail Azure web app, ABC Retail web app + Functions, Agri-Energy Connect, E-commerce real-time system, Campus announcements, EventEase booking system, Q&A forum, Jan Hofmeyer admin portal, Jan Hofmeyer public site, Moteane Engineering & Technology site, Sequence Branding site, International payment system, JHCS website, SeedFund Connect loan calculator, Tsitsi Security Systems site"
+  },
+  {
+   "skill": "C# / .NET 8",
+   "area": "Languages",
+   "projects": 12,
+   "used_in": "ABC Retail Azure Functions, ABC Retail order processing, ABC Retail Azure web app, ABC Retail web app + Functions, Agri-Energy Connect, E-commerce real-time system, Campus announcements, List vs Dictionary benchmark, EventEase booking system, Q&A forum, Jan Hofmeyer admin portal, Jan Hofmeyer public site"
+  },
+  {
+   "skill": "ASP.NET Core MVC",
+   "area": "Frameworks",
+   "projects": 10,
+   "used_in": "ABC Retail order processing, ABC Retail Azure web app, ABC Retail web app + Functions, Agri-Energy Connect, E-commerce real-time system, Campus announcements, EventEase booking system, Q&A forum, Jan Hofmeyer admin portal, Jan Hofmeyer public site"
+  },
+  {
+   "skill": "Azure Storage (Tables, Blobs, Queues, Files)",
+   "area": "Cloud",
+   "projects": 7,
+   "used_in": "ABC Retail Azure Functions, ABC Retail order processing, ABC Retail Azure web app, ABC Retail web app + Functions, E-commerce real-time system, Jan Hofmeyer admin portal, Jan Hofmeyer public site"
+  },
+  {
+   "skill": "SQL",
+   "area": "Data",
+   "projects": 7,
+   "used_in": "Agri-Energy Connect, E-commerce real-time system, EventEase booking system, Q&A forum, Jan Hofmeyer admin portal, Jan Hofmeyer public site, International payment system"
+  },
+  {
+   "skill": "Authentication & password hashing",
+   "area": "Security",
+   "projects": 5,
+   "used_in": "Q&A forum, Jan Hofmeyer admin portal, Jan Hofmeyer public site, International payment system, JHCS website"
+  },
+  {
+   "skill": "Entity Framework Core",
+   "area": "Data",
+   "projects": 5,
+   "used_in": "Agri-Energy Connect, EventEase booking system, Q&A forum, Jan Hofmeyer admin portal, Jan Hofmeyer public site"
+  },
+  {
+   "skill": "JavaScript",
+   "area": "Languages",
+   "projects": 5,
+   "used_in": "Moteane Engineering & Technology site, Sequence Branding site, International payment system, JHCS website, SeedFund Connect loan calculator"
+  },
+  {
+   "skill": "Azure Functions",
+   "area": "Cloud",
+   "projects": 3,
+   "used_in": "ABC Retail Azure Functions, ABC Retail web app + Functions, E-commerce real-time system"
+  },
+  {
+   "skill": "CI with GitHub Actions",
+   "area": "DevOps & quality",
+   "projects": 3,
+   "used_in": "ABC Retail order processing, Jan Hofmeyer admin portal, Jan Hofmeyer public site"
+  },
+  {
+   "skill": "Application Insights",
+   "area": "Cloud",
+   "projects": 2,
+   "used_in": "ABC Retail Azure Functions, E-commerce real-time system"
+  },
+  {
+   "skill": "Code quality scans (SonarCloud, Super-Linter)",
+   "area": "DevOps & quality",
+   "projects": 2,
+   "used_in": "Jan Hofmeyer admin portal, Jan Hofmeyer public site"
+  },
+  {
+   "skill": "React",
+   "area": "Frameworks",
+   "projects": 2,
+   "used_in": "International payment system, JHCS website"
+  },
+  {
+   "skill": "Firebase (Firestore, Auth)",
+   "area": "Cloud",
+   "projects": 1,
+   "used_in": "JHCS website"
+  },
+  {
+   "skill": "Next.js",
+   "area": "Frameworks",
+   "projects": 1,
+   "used_in": "JHCS website"
+  },
+  {
+   "skill": "Node.js / Express",
+   "area": "Frameworks",
+   "projects": 1,
+   "used_in": "International payment system"
+  },
+  {
+   "skill": "Python",
+   "area": "Languages",
+   "projects": 1,
+   "used_in": "SeedFund Connect loan calculator"
+  },
+  {
+   "skill": "Tailwind CSS",
+   "area": "Frameworks",
+   "projects": 1,
+   "used_in": "JHCS website"
+  },
+  {
+   "skill": "TypeScript",
+   "area": "Languages",
+   "projects": 1,
+   "used_in": "JHCS website"
+  },
+  {
+   "skill": "Web app hardening (Helmet, rate limits, validation)",
+   "area": "Security",
+   "projects": 1,
+   "used_in": "International payment system"
+  }
+ ],
+ "meta": [
+  {
+   "label": "build_data.py",
+   "value": "# Builds the portfolio dashboard's data from local clones of github.com/thorisomoteane.\n# Lines of code = non-blank lines in authored source files (vendor, build output,\n# migrations, minified files and lock files are skipped).\nimport subprocess, os, json, re, collections, sys\n\nR = sys.argv[1]          # folder holding the clones\nOUT = sys.argv[2]        # folder to write the JSON files to\nSELF = os.path.abspath(__file__)\n\nEXC = re.compile(r'(node_modules|(^|/)bin/|(^|/)obj/|wwwroot/lib|\\.vs/|packages/|dist/|build/|Migrations/|\\.min\\.|package-lock|\\.Designer\\.cs|ModelSnapshot)')\nLANG = {'cs': 'C#', 'cshtml': 'Razor', 'ts': 'TypeScript', 'tsx': 'TypeScript', 'js': 'JavaScript',\n        'jsx': 'JavaScript', 'mjs': 'JavaScript', 'html': 'HTML', 'css': 'CSS', 'py': 'Python',\n        'sql': 'SQL', 'yml': 'YAML', 'yaml': 'YAML'}\n\n# Left out of the portfolio, with the reason shown on the page.\nSKIP = {\n    'EventEase3': 'empty repo', 'EventEase3A': 'empty repo', 'EventEase3-B': 'empty repo',\n    'Ima-ngine': 'empty repo', 'AzureFunctionsApp-ABCRetail': 'empty placeholder',\n    'complete-ecommerce-asp.net-MovieTicketApp': 'unchanged starter template',\n    'ScoutSuite-Report-1': 'saved copy of a public sample report',\n}\n\n# Display name, group, one-line summary (written from each repo's README and code).\nINFO = {\n    'jhcs-website': ('JHCS website', 'Real-world sites & tools',\n        'Live site for a Johannesburg NPO with an admin dashboard for events, news and volunteers; Next.js, Firebase, Vercel.'),\n    'JanHofmeyerAdmin': ('Jan Hofmeyer admin portal', 'Real-world sites & tools',\n        'Admin portal for projects, events, gallery, reviews and messages, with secure sign-in and Azure Blob uploads.'),\n    'JanHofmeyerWebsite': ('Jan Hofmeyer public site', 'Real-world sites & tools',\n        'Public community-services site: programs, events with registration, gallery, reviews and donations.'),\n    'seedfundconnect-loan-calculator': ('SeedFund Connect loan calculator', 'Real-world sites & tools',\n        'Sizes ECD growth loans for Rhiza Ventures: repayments, NCA fees, affordability and a printable summary.'),\n    'tsitsi-Security-Systems-Tumisang': ('Tsitsi Security Systems site', 'Real-world sites & tools',\n        'Marketing site for a security-systems business.'),\n    'MoteaneWebsite': ('Moteane Engineering & Technology site', 'Real-world sites & tools',\n        'Company website for Moteane Engineering & Technology.'),\n    'Sequence-Branding-website': ('Sequence Branding site', 'Real-world sites & tools',\n        'Marketing site for a branding agency.'),\n    'Azure-functions-eRealtimeSystem': ('E-commerce real-time system', 'Azure cloud',\n        'Order system with an Azure Functions queue processor, SQL, live order metrics and a built-in load tester.'),\n    'ABCRetailApp': ('ABC Retail order processing', 'Azure cloud',\n        'Order workflow on Azure Tables, Queues, Blobs and Files, built by a GitHub Actions pipeline.'),\n    'ABCRetail-Azure-Function': ('ABC Retail Azure Functions', 'Azure cloud',\n        'Functions that write to Tables, Blobs, Queues and Files, with Application Insights.'),\n    'ABCRetailAzureApp': ('ABC Retail Azure web app', 'Azure cloud',\n        'MVC app for customers, products, images, orders and logs on Azure Storage.'),\n    'ABCRetailWebApp': ('ABC Retail web app + Functions', 'Azure cloud',\n        'Products, orders and reports, with Event Grid, queue and timer functions.'),\n    'international-payment-system': ('International payment system', 'Security',\n        'React + Node.js payments portal hardened against session hijacking, XSS, SQL injection, clickjacking and DDoS.'),\n    'AgriEnergyConnect': ('Agri-Energy Connect', 'Full-stack apps',\n        'Role-based platform for farmers and employees on EF Core and SQL Server.'),\n    'EventEaseBookingSystem2': ('EventEase booking system', 'Full-stack apps',\n        'Venue, event and booking management on EF Core and SQL Server.'),\n    'Forum': ('Q&A forum', 'Full-stack apps',\n        'Questions and answers with ASP.NET Identity accounts.'),\n    'CampusAnnouncements': ('Campus announcements', 'Full-stack apps',\n        'Post and browse campus announcements.'),\n    'DataStructureComparison': ('List vs Dictionary benchmark', 'Fundamentals',\n        'Console app timing search in a List against a Dictionary.'),\n}\n# From Vercel (team \"Thoriso Moteane's projects\"), 18 Dec 2026: production domains and\n# production deployment counts. SeedFund is deployed but not launched yet (owner's word),\n# so it is a preview, not live.\nLIVE = {\n    'jhcs-website': 'https://jhcs-website.vercel.app',\n    'tsitsi-Security-Systems-Tumisang': 'https://tsitsi-security-systems-tumisang.vercel.app',\n    'MoteaneWebsite': 'https://moteane-website.vercel.app',\n    'Sequence-Branding-website': 'https://sequence-branding-website.vercel.app',\n}\nPREVIEW = {'seedfundconnect-loan-calculator': 'https://seedfundconnect-loan-calculator.vercel.app'}\nCLIENT = {'seedfundconnect-loan-calculator': 'Rhiza Ventures'}\nDEPLOYS = {'jhcs-website': 3, 'tsitsi-Security-Systems-Tumisang': 3, 'MoteaneWebsite': 3,\n           'Sequence-Branding-website': 3, 'seedfundconnect-loan-calculator': 2}\n\ndef git(p, *a):\n    return subprocess.run(['git', '-C', p, *a], capture_output=True, text=True).stdout\n\ndef facts(p, files):\n    \"\"\"Packages, npm deps, file types and workflow names found in one repo.\"\"\"\n    f = {'ext': set(), 'pkgs': set(), 'npm': set(), 'workflows': set(), 'tf': set()}\n    for rel in files:\n        if EXC.search(rel): continue\n        ext = rel.rsplit('.', 1)[-1].lower() if '.' in rel else ''\n        f['ext'].add(ext)\n        fp = os.path.join(p, rel)\n        if ext == 'csproj':\n            t = open(fp, errors='ignore').read()\n            f['pkgs'] |= set(re.findall(r'PackageReference Include=\"([^\"]+)\"', t))\n            f['tf'] |= set(re.findall(r'<TargetFramework>([^<]+)', t))\n        if rel.endswith('package.json'):\n            j = json.load(open(fp))\n            f['npm'] |= set((j.get('dependencies') or {}).keys()) | set((j.get('devDependencies') or {}).keys())\n        if rel.startswith('.github/workflows/'):\n            f['workflows'].add(os.path.basename(rel))\n    return f\n\ndef has(f, *prefixes, where='pkgs'):\n    return any(x.startswith(pre) for x in f[where] for pre in prefixes)\n\n# A language counts toward a project only with at least this many lines, so the\n# few lines of template JavaScript in every new MVC project don't count.\nMIN_LINES = 20\n\n# Skill -> (area, test on a repo's facts)\nSKILLS = [\n    ('C# / .NET 8', 'Languages', lambda f, r: 'cs' in f['ext']),\n    ('TypeScript', 'Languages', lambda f, r: 'ts' in f['ext'] or 'tsx' in f['ext']),\n    ('JavaScript', 'Languages', lambda f, r: f['loc'].get('JavaScript', 0) >= MIN_LINES),\n    ('HTML & CSS', 'Languages', lambda f, r: f['loc'].get('HTML', 0) + f['loc'].get('Razor', 0) + f['loc'].get('TypeScript', 0) >= MIN_LINES and 'css' in f['ext']),\n    ('Python', 'Languages', lambda f, r: 'py' in f['ext']),\n    ('SQL', 'Data', lambda f, r: 'sql' in f['ext'] or has(f, 'Microsoft.Data.SqlClient', 'Microsoft.EntityFrameworkCore.SqlServer') or 'mssql' in f['npm']),\n    ('ASP.NET Core MVC', 'Frameworks', lambda f, r: 'cshtml' in f['ext']),\n    ('Entity Framework Core', 'Data', lambda f, r: has(f, 'Microsoft.EntityFrameworkCore')),\n    ('React', 'Frameworks', lambda f, r: 'react' in f['npm']),\n    ('Next.js', 'Frameworks', lambda f, r: 'next' in f['npm']),\n    ('Tailwind CSS', 'Frameworks', lambda f, r: 'tailwindcss' in f['npm']),\n    ('Node.js / Express', 'Frameworks', lambda f, r: 'express' in f['npm']),\n    ('Azure Storage (Tables, Blobs, Queues, Files)', 'Cloud', lambda f, r: has(f, 'Azure.Storage', 'Azure.Data.Tables')),\n    ('Azure Functions', 'Cloud', lambda f, r: has(f, 'Microsoft.Azure.Functions', 'Microsoft.NET.Sdk.Functions')),\n    ('Application Insights', 'Cloud', lambda f, r: has(f, 'Microsoft.ApplicationInsights', 'Microsoft.Azure.Functions.Worker.ApplicationInsights')),\n    ('Firebase (Firestore, Auth)', 'Cloud', lambda f, r: 'firebase' in f['npm']),\n    ('Authentication & password hashing', 'Security', lambda f, r: has(f, 'BCrypt', 'Microsoft.AspNetCore.Identity', 'Microsoft.AspNetCore.Authentication') or bool(f['npm'] & {'bcrypt', 'jsonwebtoken', 'firebase'})),\n    ('Web app hardening (Helmet, rate limits, validation)', 'Security', lambda f, r: bool(f['npm'] & {'helmet', 'express-rate-limit', 'express-validator'})),\n    ('CI with GitHub Actions', 'DevOps & quality', lambda f, r: bool(f['workflows'])),\n    ('Code quality scans (SonarCloud, Super-Linter)', 'DevOps & quality', lambda f, r: bool(f['workflows'] & {'sonarcloud.yml', 'superlinter.yml'})),\n]\n\nrepos, langs, langrepos, months, skills = [], collections.Counter(), collections.defaultdict(set), collections.Counter(), collections.defaultdict(list)\nfor d in sorted(os.listdir(R)):\n    if d in SKIP or d not in INFO: continue\n    p = os.path.join(R, d)\n    files = [x for x in git(p, 'ls-files').split('\\n') if x]\n    loc = collections.Counter()\n    for rel in files:\n        if EXC.search(rel): continue\n        ext = rel.rsplit('.', 1)[-1].lower() if '.' in rel else ''\n        if ext not in LANG: continue\n        with open(os.path.join(p, rel), errors='ignore') as fh:\n            loc[LANG[ext]] += sum(1 for l in fh if l.strip())\n    dates = git(p, 'log', '--format=%ad', '--date=short').split()\n    for m in dates: months[m[:7]] += 1\n    f = facts(p, files); f['loc'] = loc\n    name, group, summary = INFO[d]\n    skill_names = [s for s, a, test in SKILLS if test(f, d)]\n    for s in skill_names: skills[s].append(name)\n    for k, n in loc.items():\n        langs[k] += n\n        if n >= MIN_LINES: langrepos[k].add(d)\n    main = max(loc, key=loc.get) if loc else ''\n    repos.append({'repo': d, 'project': name, 'group': group, 'summary': summary,\n                  'main_language': main, 'lines': sum(loc.values()), 'commits': len(dates),\n                  'first_commit': min(dates), 'last_commit': max(dates),\n                  'skills': '; '.join(skill_names),\n                  'github': f'https://github.com/thorisomoteane/{d}', 'live': LIVE.get(d, ''),\n                  'preview': PREVIEW.get(d, ''), 'status': 'live' if d in LIVE else ('preview' if d in PREVIEW else ''),\n                  'built_for': CLIENT.get(d, ''), 'vercel_deploys': DEPLOYS.get(d, 0)})\n\nrepos.sort(key=lambda r: r['last_commit'], reverse=True)\nlanguage_rows = [{'language': k, 'lines': n, 'projects': len(langrepos[k])} for k, n in langs.most_common()]\n\n# every month from the first commit to Dec 2026, zeros included\ny, m = map(int, min(months).split('-')); activity = []\nwhile (y, m) <= (2026, 12):\n    k = f'{y}-{m:02d}'; activity.append({'month': k, 'commits': months.get(k, 0)})\n    m += 1\n    if m > 12: y, m = y + 1, 1\n\narea = {s: a for s, a, _ in SKILLS}\nskill_rows = sorted(({'skill': s, 'area': area[s], 'projects': len(v), 'used_in': ', '.join(v)}\n                     for s, v in skills.items()), key=lambda r: (-r['projects'], r['skill']))\n\ncode = open(SELF).read()\nmeta = [{'label': 'build_data.py', 'value': code, 'type': 'code', 'lang': 'python'},\n        {'label': 'Input', 'value': 'Git clones of the 25 own repos at github.com/thorisomoteane, 18 Dec 2026 (fork excluded); live and preview addresses and production deploy counts from the Vercel account, 18 Dec 2026'},\n        {'label': 'Left out', 'value': '; '.join(f'{k}: {v}' for k, v in SKIP.items())}]\nos.makedirs(OUT, exist_ok=True)\nfor name, rows in [('repos', repos), ('languages', language_rows), ('activity', activity), ('skills', skill_rows)]:\n    json.dump({'rows': rows, 'meta': meta}, open(os.path.join(OUT, name + '.json'), 'w'), indent=1)\nprint(len(repos), 'projects;', sum(r['lines'] for r in repos), 'lines;', sum(r['commits'] for r in repos), 'commits')\nfor r in skill_rows: print(r['projects'], r['skill'], '|', r['used_in'])\nprint(language_rows)\n",
+   "type": "code",
+   "lang": "python"
+  },
+  {
+   "label": "Input",
+   "value": "Git clones of the 25 own repos at github.com/thorisomoteane, 18 Dec 2026 (fork excluded); live and preview addresses and production deploy counts from the Vercel account, 18 Dec 2026"
+  },
+  {
+   "label": "Left out",
+   "value": "EventEase3: empty repo; EventEase3A: empty repo; EventEase3-B: empty repo; Ima-ngine: empty repo; AzureFunctionsApp-ABCRetail: empty placeholder; complete-ecommerce-asp.net-MovieTicketApp: unchanged starter template; ScoutSuite-Report-1: saved copy of a public sample report"
+  }
+ ]
+}
